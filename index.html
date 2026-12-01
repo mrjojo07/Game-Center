@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b16">
+<meta name="description" content="Game Center — play fun browser games, puzzles, escape rooms and challenges.">
+<title>Game Center</title>
+<style>
+:root{--bg:#090b16;--panel:#121629;--panel2:#171c32;--text:#f5f7ff;--muted:#9ba4c2;--line:rgba(255,255,255,.09);--accent:#8b5cf6;--cyan:#42d9ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(86,61,176,.18),transparent 38%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.3px;font-size:19px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#31c7ff);display:grid;place-items:center;box-shadow:0 8px 24px #6d4af455;font-size:20px}
+nav{display:flex;gap:26px;color:var(--muted);font-size:14px}nav a:hover{color:white}
+.top-pill{border:1px solid var(--line);border-radius:999px;padding:9px 13px;color:#c9d0ea;font-size:12px}
+.hero{padding:70px 0 50px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#c5a9ff;background:#8b5cf61a;border:1px solid #8b5cf633;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;letter-spacing:.5px}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-3px;margin:22px 0 17px}h1 span{background:linear-gradient(90deg,#a78bfa,#55ddff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:520px;color:var(--muted);font-size:17px;line-height:1.7}
+.actions{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;padding:13px 18px;font-weight:750;font-size:14px;transition:.2s}.primary{background:linear-gradient(110deg,#8b5cf6,#5b8cff);box-shadow:0 10px 26px #6b4be433}.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}.secondary{border:1px solid var(--line);background:#ffffff06;color:#d8def4}.secondary:hover{background:#ffffff0d}
+.hero-art{min-height:300px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#171b34,#0e1224);position:relative;overflow:hidden;display:grid;place-items:center}.orb{position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a6a0ff,#6646d5 42%,#251d61 75%);filter:drop-shadow(0 0 40px #7458e866);animation:float 5s ease-in-out infinite}.orb:after{content:"";position:absolute;inset:24px;border:1px solid #ffffff40;border-radius:50%;transform:rotate(-25deg) scaleX(.75)}.gamepad{position:relative;font-size:92px;filter:drop-shadow(0 12px 20px #0008);transform:rotate(-12deg)}.spark{position:absolute;color:#d6caff;font-size:22px}.s1{top:45px;left:55px}.s2{right:48px;top:85px;font-size:30px}.s3{bottom:45px;left:90px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:18px 0 20px}.section-head h2{font-size:26px;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid var(--line);background:linear-gradient(150deg,var(--panel),#101323);border-radius:19px;padding:18px;min-height:218px;transition:.2s;position:relative;overflow:hidden}.card:hover{transform:translateY(-3px);border-color:#ffffff24}.card-icon{height:58px;width:58px;border-radius:16px;display:grid;place-items:center;font-size:29px;margin-bottom:15px}.purple{background:#8b5cf622}.blue{background:#32c8ff1b}.orange{background:#ffb44a1a}.green{background:#42db9a1a}.pink{background:#ff70c81a}.yellow{background:#ffda571a}
+.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.status{position:absolute;right:15px;top:15px;font-size:10px;letter-spacing:.5px;text-transform:uppercase;padding:6px 8px;border:1px solid var(--line);border-radius:999px;color:#aeb7d3}
+.feature{margin-top:30px;padding:22px;border:1px solid #8b5cf633;background:linear-gradient(120deg,#21183f66,#121629);border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:18px}.feature h3{margin:0 0 6px}.feature p{color:var(--muted);margin:0;font-size:13px}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0;color:#7f89a8;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media(max-width:760px){nav{gap:15px}nav a:nth-child(2){display:none}.hero{grid-template-columns:1fr;padding:48px 0 34px}.hero-art{min-height:230px}.orb{width:190px;height:190px}.gamepad{font-size:75px}h1{letter-spacing:-2px}.grid{grid-template-columns:repeat(2,1fr)}.feature{align-items:flex-start;flex-direction:column}}
+@media(max-width:460px){.wrap{width:calc(100% - 26px)}header{height:65px}.top-pill{padding:7px 10px}.grid{grid-template-columns:1fr}.card{min-height:190px}.section-head h2{font-size:23px}.hero-art{min-height:200px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="#"><span class="logo">🎮</span> GAME CENTER</a>
+<nav><a href="#games">Games</a><a href="#about">About</a></nav>
+<span class="top-pill">✨ More games coming</span>
+</header>
+<main>
+<section class="hero">
+<div>
+<span class="eyebrow">🎲 YOUR NEXT PLAY STARTS HERE</span>
+<h1>Play. Think.<br><span>Have fun.</span></h1>
+<p class="lead">A collection of browser games, clever puzzles and mini challenges. Choose a game, test your skills, and see how far you get.</p>
+<div class="actions"><a class="btn primary" href="#games">Explore games <span>→</span></a><a class="btn secondary" href="#about">What is Game Center?</a></div>
+</div>
+<div class="hero-art" aria-label="Game controller illustration"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="orb"></div><div class="gamepad">🎮</div></div>
+</section>
+<section id="games">
+<div class="section-head"><div><h2>Game Library</h2><p>Pick your next challenge.</p></div></div>
+<div class="grid">
+<article class="card"><span class="status">Coming soon</span><div class="card-icon purple">🚪</div><h3>Escape Room</h3><p>Explore a mysterious room, find clues, solve puzzles and unlock your way out.</p></article>
+<article class="card"><span class="status">Coming soon</span><div class="card-icon blue">🕵️</div><h3>Detective Mystery</h3><p>Study clues, question characters and solve a curious mystery.</p></article>
+<article class="card"><span class="status">Coming soon</span><div class="card-icon orange">🧠</div><h3>Memory Challenge</h3><p>Remember patterns and symbols as each round gets trickier.</p></article>
+<article class="card"><span class="status">Coming soon</span><div class="card-icon green">⚡</div><h3>Reaction Test</h3><p>Test your focus and reaction timing in quick mini rounds.</p></article>
+<article class="card"><span class="status">Coming soon</span><div class="card-icon pink">🔤</div><h3>Word Puzzle</h3><p>Crack word clues, solve letter puzzles and sharpen your vocabulary.</p></article>
+<article class="card"><span class="status">Coming soon</span><div class="card-icon yellow">⭕</div><h3>Tic-Tac-Toe</h3><p>A quick classic game for a little break.</p></article>
+</div>
+<div class="feature"><div><h3>🗝️ First adventure: Escape Room</h3><p>We're preparing the first playable game. Stay tuned for the opening door.</p></div><span class="btn secondary">In development</span></div>
+</section>
+<section id="about" style="margin-top:36px"><div class="section-head"><div><h2>One place. Many games.</h2><p>Simple, fun and made to play right in your browser.</p></div></div></section>
+</main>
+<footer><span>© 2026 Game Center</span><span>Made for fun · No downloads needed</span></footer>
+</div>
+</body>
+</html>
