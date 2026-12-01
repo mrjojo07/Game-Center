@@ -5,7 +5,7 @@
 @media(max-width:600px){.grid{grid-template-columns:1fr}.main{padding:28px 0}.panel{padding:18px}.game-list{grid-template-columns:1fr}.lobby{padding:15px}}
 </style></head><body><div class="wrap"><header><a class="brand" href="index.html">GAME <b>CENTER</b></a><a class="back" href="index.html">← Back to home</a></header><main class="main"><div class="kicker">Play with friends online</div><h1>Multiplayer Lobby</h1><p class="desc">Create a private room, send the six-letter room code to a friend, and play live Tic-Tac-Toe together. Both players need to open this page on their own device.</p>
 <div class="grid" id="entry"><section class="panel"><div class="icon">👥</div><h2>Create a room</h2><p>Start a room and invite one friend to join.</p><input class="field" id="createName" maxlength="16" placeholder="Your nickname" autocomplete="nickname"><button class="btn" id="create">Create room</button></section>
-<section class="panel"><div class="icon">🔑</div><h2>Join a room</h2><p>Enter your friend's room code.</p><input class="field" id="joinName" maxlength="16" placeholder="Your nickname" autocomplete="nickname"><input class="field code" id="code" maxlength="6" placeholder="ROOM CODE" aria-label="Room code"><button class="btn" id="join">Join room</button></section></div>
+<section class="panel"><div class="icon">🔑</div><h2>Join a room</h2><p>Enter your friend's room code.</p><input class="field" id="joinName" maxlength="16" placeholder="Your nickname" autocomplete="nickname"><input class="field code" id="code" maxlength="4" inputmode="numeric" placeholder="0000" aria-label="Room code"><button class="btn" id="join">Join room</button></section></div>
 <section class="lobby" id="lobby"><div class="lobbytop"><div><div class="muted">ROOM CODE · Share with your friend</div><div class="roomcode" id="roomCode"></div></div><button class="btn" style="width:auto" id="share">Copy invite</button></div><div class="muted" id="connection" style="margin-top:12px">Connecting…</div><div class="players" id="players"></div><div class="voicebox"><button class="btn voicebtn" id="voiceBtn">🎤 Enable Voice Chat</button><div class="voicehint" id="voiceHint">Voice is off by default. Both players must enable it. Use with people you know.</div><audio id="remoteAudio" autoplay playsinline></audio></div><div id="game" style="display:none"><div class="statusline" id="gameStatus"></div><div class="board" id="board"></div><div class="gameactions"><button class="btn" id="reset">Play again</button><button class="btn secondary" id="leave">Leave room</button></div></div><button class="btn secondary" id="leaveWaiting">Leave room</button></section>
 <div class="notice">Use a nickname only—no personal details. Rooms are temporary and close when everyone leaves. If connection status stays offline, check your internet and reload.</div>
 </main></div>
@@ -17,7 +17,7 @@ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const playerId=localStorage.getItem('gc_player_id')||crypto.randomUUID();localStorage.setItem('gc_player_id',playerId);
 let channel=null,room='',name='',host=false,gameState={board:Array(9).fill(''),turn:'X',over:false,winner:null},players=[],voiceOn=false,localStream=null,pc=null,peerVoiceReady=false;
 const $=id=>document.getElementById(id);
-function code(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+function code(){return String(Math.floor(1000+Math.random()*9000))}
 function safeName(s){return (s.trim().slice(0,16)||'Player').replace(/[<>]/g,'')}
 function ownMark(){return host?'X':'O'}
 function paintPlayers(){$('players').innerHTML=players.map(p=>'<div class="player">'+(p.name||'Player')+' · '+p.mark+(p.id===playerId?' (you)':'')+'</div>').join('');}
@@ -42,8 +42,8 @@ async function move(i){if(players.length<2||gameState.over||gameState.board[i]||
 function checkWinner(b){for(const line of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(b[line[0]]&&b[line[0]]===b[line[1]]&&b[line[1]]===b[line[2]])return b[line[0]];return null}
 async function leave(){if(pc){pc.close();pc=null}if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}voiceOn=false;if(channel){await channel.untrack();await sb.removeChannel(channel);channel=null}location.href='multiplayer.html'}
 $('create').onclick=()=>joinRoom(code(),$('createName').value,true);
-$('join').onclick=()=>{const c=$('code').value.trim().toUpperCase();if(c.length!==6){$('code').focus();return}joinRoom(c,$('joinName').value,false)};
-$('code').oninput=e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+$('join').onclick=()=>{const c=$('code').value.trim().toUpperCase();if(!/^\d{4}$/.test(c)){$('code').focus();return}joinRoom(c,$('joinName').value,false)};
+$('code').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'');
 $('share').onclick=async()=>{const url=location.origin+location.pathname+'?room='+room;try{await navigator.clipboard.writeText('Join my Game Center room: '+room+'\n'+url);$('share').textContent='Copied!'}catch{$('share').textContent='Copy manually: '+url}};
 $('reset').onclick=async()=>{gameState={board:Array(9).fill(''),turn:'X',over:false,winner:null};renderGame();await channel.send({type:'broadcast',event:'reset',payload:{}});await sendState()};
 $('leave').onclick=leave;$('leaveWaiting').onclick=leave;
