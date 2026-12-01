@@ -1,67 +1,46 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090b16">
-<meta name="description" content="Game Center — play fun browser games, puzzles, escape rooms and challenges.">
-<title>Game Center</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100817">
+<meta name="description" content="Game Center — discover puzzles, adventures and browser games.">
+<title>Game Center | Play Something Epic</title>
 <style>
-:root{--bg:#090b16;--panel:#121629;--panel2:#171c32;--text:#f5f7ff;--muted:#9ba4c2;--line:rgba(255,255,255,.09);--accent:#8b5cf6;--cyan:#42d9ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(86,61,176,.18),transparent 38%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
-header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.3px;font-size:19px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#31c7ff);display:grid;place-items:center;box-shadow:0 8px 24px #6d4af455;font-size:20px}
-nav{display:flex;gap:26px;color:var(--muted);font-size:14px}nav a:hover{color:white}
-.top-pill{border:1px solid var(--line);border-radius:999px;padding:9px 13px;color:#c9d0ea;font-size:12px}
-.hero{padding:70px 0 50px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#c5a9ff;background:#8b5cf61a;border:1px solid #8b5cf633;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;letter-spacing:.5px}
-h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-3px;margin:22px 0 17px}h1 span{background:linear-gradient(90deg,#a78bfa,#55ddff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{max-width:520px;color:var(--muted);font-size:17px;line-height:1.7}
-.actions{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;padding:13px 18px;font-weight:750;font-size:14px;transition:.2s}.primary{background:linear-gradient(110deg,#8b5cf6,#5b8cff);box-shadow:0 10px 26px #6b4be433}.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}.secondary{border:1px solid var(--line);background:#ffffff06;color:#d8def4}.secondary:hover{background:#ffffff0d}
-.hero-art{min-height:300px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#171b34,#0e1224);position:relative;overflow:hidden;display:grid;place-items:center}.orb{position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a6a0ff,#6646d5 42%,#251d61 75%);filter:drop-shadow(0 0 40px #7458e866);animation:float 5s ease-in-out infinite}.orb:after{content:"";position:absolute;inset:24px;border:1px solid #ffffff40;border-radius:50%;transform:rotate(-25deg) scaleX(.75)}.gamepad{position:relative;font-size:92px;filter:drop-shadow(0 12px 20px #0008);transform:rotate(-12deg)}.spark{position:absolute;color:#d6caff;font-size:22px}.s1{top:45px;left:55px}.s2{right:48px;top:85px;font-size:30px}.s3{bottom:45px;left:90px}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin:18px 0 20px}.section-head h2{font-size:26px;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:6px 0 0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid var(--line);background:linear-gradient(150deg,var(--panel),#101323);border-radius:19px;padding:18px;min-height:218px;transition:.2s;position:relative;overflow:hidden}.card:hover{transform:translateY(-3px);border-color:#ffffff24}.card-icon{height:58px;width:58px;border-radius:16px;display:grid;place-items:center;font-size:29px;margin-bottom:15px}.purple{background:#8b5cf622}.blue{background:#32c8ff1b}.orange{background:#ffb44a1a}.green{background:#42db9a1a}.pink{background:#ff70c81a}.yellow{background:#ffda571a}
-.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.status{position:absolute;right:15px;top:15px;font-size:10px;letter-spacing:.5px;text-transform:uppercase;padding:6px 8px;border:1px solid var(--line);border-radius:999px;color:#aeb7d3}
-.feature{margin-top:30px;padding:22px;border:1px solid #8b5cf633;background:linear-gradient(120deg,#21183f66,#121629);border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:18px}.feature h3{margin:0 0 6px}.feature p{color:var(--muted);margin:0;font-size:13px}
-footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0;color:#7f89a8;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@media(max-width:760px){nav{gap:15px}nav a:nth-child(2){display:none}.hero{grid-template-columns:1fr;padding:48px 0 34px}.hero-art{min-height:230px}.orb{width:190px;height:190px}.gamepad{font-size:75px}h1{letter-spacing:-2px}.grid{grid-template-columns:repeat(2,1fr)}.feature{align-items:flex-start;flex-direction:column}}
-@media(max-width:460px){.wrap{width:calc(100% - 26px)}header{height:65px}.top-pill{padding:7px 10px}.grid{grid-template-columns:1fr}.card{min-height:190px}.section-head h2{font-size:23px}.hero-art{min-height:200px}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#f7f3ff;background:#100817;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% -15%,#b34cff88,transparent 55%),radial-gradient(ellipse at 0% 55%,#7924a955,transparent 45%),#100817}
+a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 34px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:20px}.brand span{color:#c05aff}
+nav{display:flex;align-items:center;gap:27px;color:#c6bdd2;font-size:13px}nav a:hover{color:white}
+.navbtn{border:1px solid #ffffff20;background:#ffffff09;border-radius:10px;padding:9px 13px}
+.hero{margin-top:24px;min-height:390px;border:1px solid #ffffff13;border-radius:20px;overflow:hidden;position:relative;display:flex;align-items:center;padding:clamp(25px,6vw,68px);background:linear-gradient(90deg,#140b21 0%,#190b26dd 42%,#160b25a0 100%),radial-gradient(circle at 75% 50%,#b52cff,#271047 42%,#12091c);box-shadow:0 24px 80px #0005}
+.hero:after{content:"";position:absolute;right:-10%;top:-20%;width:65%;height:130%;background:radial-gradient(circle,#d94bff44,transparent 62%);pointer-events:none}
+.hero-copy{position:relative;z-index:2;max-width:650px}.tag{color:#dcb7ff;font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:900;text-transform:uppercase;letter-spacing:-1px;font-size:clamp(38px,6vw,68px);line-height:1.04;margin:18px 0;text-shadow:0 3px 24px #0008}
+h1 em{font-style:normal;color:#d47aff}.sub{color:#c8b8d7;max-width:460px;line-height:1.7;font-size:15px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{border-radius:9px;padding:12px 18px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:9px}.play{background:linear-gradient(100deg,#b52cff,#7a31ff);box-shadow:0 8px 25px #8f28ef44}.read{background:#09060eaa;border:1px solid #ffffff1c}
+.hero-symbol{position:absolute;right:8%;top:50%;transform:translateY(-50%);font-size:clamp(100px,18vw,230px);filter:drop-shadow(0 0 30px #c83bff88);opacity:.9;z-index:1}
+.section{padding:36px 0 10px}.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:17px}.heading h2{font-family:Georgia,serif;text-transform:uppercase;font-size:25px;margin:0}.heading p{font-size:12px;color:#a99bb8;margin:7px 0 0}.filters{display:flex;gap:7px}.filter{border:1px solid #ffffff15;background:#ffffff08;color:#bdb0ca;padding:7px 10px;border-radius:999px;font-size:10px}.filter.active{background:#a62df6;color:white;border-color:transparent}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.game{border:1px solid #ffffff13;background:#1a1025;border-radius:14px;overflow:hidden;transition:.2s}.game:hover{transform:translateY(-4px);border-color:#c650ff55;box-shadow:0 14px 34px #0004}.cover{height:165px;display:grid;place-items:center;position:relative;overflow:hidden;font-size:70px}.cover:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff0b,transparent 50%,#0004)}.cover span{filter:drop-shadow(0 12px 18px #0008);z-index:1}.cover.escape{background:radial-gradient(circle at 70% 20%,#9b4aff,#35205c 42%,#151021)}.cover.detective{background:linear-gradient(140deg,#28354d,#101521 60%,#6a352a)}.cover.memory{background:radial-gradient(circle,#4c8cff,#172b5b 70%)}.cover.reaction{background:radial-gradient(circle,#ffa42c,#512519 65%)}.cover.word{background:linear-gradient(135deg,#136a67,#12312e)}.cover.tic{background:linear-gradient(135deg,#6e2c9d,#291546)}
+.gameinfo{padding:13px}.gameinfo h3{font-size:14px;margin:0 0 6px}.gameinfo p{font-size:11px;color:#a99bb8;line-height:1.5;margin:0;min-height:34px}.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:11px}.status{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#c9b2d7}.status.live{color:#83f2c1}.mini{font-size:11px;font-weight:800;color:#d6a0ff}
+.feature{margin-top:22px;border:1px solid #b94bff33;background:linear-gradient(100deg,#36124f99,#190e26);border-radius:15px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}.feature h3{margin:0 0 5px;font-size:15px}.feature p{margin:0;color:#b9a7c8;font-size:12px}
+footer{border-top:1px solid #ffffff12;margin-top:45px;padding:22px 0;color:#887a98;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:850px){.games{grid-template-columns:repeat(2,1fr)}.hero-symbol{right:3%;opacity:.35}.hero{min-height:350px}.filters .filter:nth-child(n+3){display:none}}
+@media(max-width:540px){.wrap{width:calc(100% - 22px)}header{height:65px}.brand{font-size:16px}nav{gap:12px;font-size:12px}nav a:nth-child(2){display:none}.hero{margin-top:13px;min-height:340px;padding:25px 20px}.hero-symbol{right:-4%;font-size:130px;top:70%;opacity:.25}h1{font-size:40px}.sub{font-size:13px}.heading{align-items:flex-start;flex-direction:column;gap:12px}.games{gap:10px}.cover{height:125px;font-size:55px}.gameinfo{padding:11px}.gameinfo p{min-height:45px}.feature{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
-<body>
-<div class="wrap">
-<header>
-<a class="brand" href="#"><span class="logo">🎮</span> GAME CENTER</a>
-<nav><a href="#games">Games</a><a href="#about">About</a></nav>
-<span class="top-pill">✨ More games coming</span>
-</header>
-<main>
-<section class="hero">
-<div>
-<span class="eyebrow">🎲 YOUR NEXT PLAY STARTS HERE</span>
-<h1>Play. Think.<br><span>Have fun.</span></h1>
-<p class="lead">A collection of browser games, clever puzzles and mini challenges. Choose a game, test your skills, and see how far you get.</p>
-<div class="actions"><a class="btn primary" href="#games">Explore games <span>→</span></a><a class="btn secondary" href="#about">What is Game Center?</a></div>
+<body><div class="wrap">
+<header><a class="brand" href="#">GAME <span>CENTER</span></a><nav><a href="#home">Home</a><a href="#games">Games</a><a class="navbtn" href="#games">Browse</a></nav></header>
+<main id="home">
+<section class="hero"><div class="hero-copy"><div class="tag">✦ The playground for curious minds</div><h1>Your next<br><em>adventure</em> awaits</h1><p class="sub">Explore clever puzzles, mysterious rooms and quick challenges. Pick a game and jump right in—no downloads required.</p><div class="buttons"><a class="btn play" href="escape-room.html">▶ Play Escape Room</a><a class="btn read" href="#games">Explore games ↓</a></div></div><div class="hero-symbol" aria-hidden="true">🎮</div></section>
+<section class="section" id="games"><div class="heading"><div><h2>New & Featured Games</h2><p>Choose your next challenge</p></div><div class="filters"><span class="filter active">All</span><span class="filter">Puzzle</span><span class="filter">Arcade</span><span class="filter">Mystery</span></div></div>
+<div class="games">
+<a class="game" href="escape-room.html"><div class="cover escape"><span>🚪</span></div><div class="gameinfo"><h3>The Quiet Room</h3><p>Find the clues, solve the locks, and make your way out.</p><div class="bottom"><span class="status live">● Available</span><span class="mini">Play →</span></div></div></a>
+<div class="game"><div class="cover detective"><span>🕵️</span></div><div class="gameinfo"><h3>Detective Mystery</h3><p>Investigate evidence and solve the case.</p><div class="bottom"><span class="status">Coming soon</span><span class="mini">Mystery</span></div></div></div>
+<div class="game"><div class="cover memory"><span>🧠</span></div><div class="gameinfo"><h3>Memory Challenge</h3><p>Remember the sequence. Beat your best.</p><div class="bottom"><span class="status">Coming soon</span><span class="mini">Brain</span></div></div></div>
+<div class="game"><div class="cover reaction"><span>⚡</span></div><div class="gameinfo"><h3>Reaction Test</h3><p>Quick rounds to test your focus.</p><div class="bottom"><span class="status">Coming soon</span><span class="mini">Arcade</span></div></div></div>
+<div class="game"><div class="cover word"><span>🔤</span></div><div class="gameinfo"><h3>Word Puzzle</h3><p>Unlock words through hints and logic.</p><div class="bottom"><span class="status">Coming soon</span><span class="mini">Puzzle</span></div></div></div>
+<div class="game"><div class="cover tic"><span>⭕</span></div><div class="gameinfo"><h3>Tic-Tac-Toe</h3><p>A classic quick match for a break.</p><div class="bottom"><span class="status">Coming soon</span><span class="mini">Classic</span></div></div></div>
 </div>
-<div class="hero-art" aria-label="Game controller illustration"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="orb"></div><div class="gamepad">🎮</div></div>
-</section>
-<section id="games">
-<div class="section-head"><div><h2>Game Library</h2><p>Pick your next challenge.</p></div></div>
-<div class="grid">
-<article class="card"><a href="escape-room.html" aria-label="Play Escape Room"><span class="status" style="color:#7ce8bd;border-color:#7ce8bd33">Play now</span><div class="card-icon purple">🚪</div><h3>Escape Room</h3><p>Explore a mysterious room, find clues, solve puzzles and unlock your way out.</p><span class="btn primary" style="margin-top:14px;padding:9px 12px;font-size:12px">Play now →</span></a></article>
-<article class="card"><span class="status">Coming soon</span><div class="card-icon blue">🕵️</div><h3>Detective Mystery</h3><p>Study clues, question characters and solve a curious mystery.</p></article>
-<article class="card"><span class="status">Coming soon</span><div class="card-icon orange">🧠</div><h3>Memory Challenge</h3><p>Remember patterns and symbols as each round gets trickier.</p></article>
-<article class="card"><span class="status">Coming soon</span><div class="card-icon green">⚡</div><h3>Reaction Test</h3><p>Test your focus and reaction timing in quick mini rounds.</p></article>
-<article class="card"><span class="status">Coming soon</span><div class="card-icon pink">🔤</div><h3>Word Puzzle</h3><p>Crack word clues, solve letter puzzles and sharpen your vocabulary.</p></article>
-<article class="card"><span class="status">Coming soon</span><div class="card-icon yellow">⭕</div><h3>Tic-Tac-Toe</h3><p>A quick classic game for a little break.</p></article>
-</div>
-<div class="feature"><div><h3>🗝️ First adventure: Escape Room</h3><p>Our first game is live! Solve three puzzles and unlock the exit.</p></div><a class="btn primary" href="escape-room.html">Start adventure →</a></div>
-</section>
-<section id="about" style="margin-top:36px"><div class="section-head"><div><h2>One place. Many games.</h2><p>Simple, fun and made to play right in your browser.</p></div></div></section>
-</main>
-<footer><span>© 2026 Game Center</span><span>Made for fun · No downloads needed</span></footer>
-</div>
-</body>
-</html>
+<div class="feature"><div><h3>🗝️ Ready for your first adventure?</h3><p>The Quiet Room is waiting. Can you solve all three puzzles?</p></div><a class="btn play" href="escape-room.html">Start playing →</a></div></section>
+</main><footer><span>© 2026 Game Center</span><span>Play. Discover. Repeat.</span></footer></div></body></html>
